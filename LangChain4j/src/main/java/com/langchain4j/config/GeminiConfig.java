@@ -1,0 +1,24 @@
+package com.langchain4j.config;
+
+import dev.langchain4j.model.chat.ChatModel;
+import dev.langchain4j.model.googleai.GoogleAiGeminiChatModel;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+import java.time.Duration;
+
+@Configuration
+public class GeminiConfig {
+
+    @Bean
+    public ChatModel chatModel() {
+
+        return GoogleAiGeminiChatModel.builder()
+                .apiKey(System.getenv("GEMINI_API_KEY"))
+                .modelName("gemini-3.5-flash-lite")
+                .temperature(0.7)
+                .timeout(Duration.ofSeconds(120))
+                .maxRetries(2)
+                .build();
+    }
+}
