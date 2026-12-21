@@ -1,7 +1,9 @@
 package com.langchain4j.service;
 
 import dev.langchain4j.service.SystemMessage;
+import dev.langchain4j.service.spring.AiService;
 
+@AiService
 public interface OrderSupportAIAgent {
     @SystemMessage("""
             You are an ecommerce customer support assistant.
