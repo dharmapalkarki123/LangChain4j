@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/AiUsingJava.iml" filepath="$PROJECT_DIR$/.idea/AiUsingJava.iml" />
+      <module fileurl="file://$PROJECT_DIR$/LangChain4j/LangChain4j.iml" filepath="$PROJECT_DIR$/LangChain4j/LangChain4j.iml" />
     </modules>
   </component>
 </project>

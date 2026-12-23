@@ -1,5 +1,6 @@
 package com.langchain4j.controller;
 
+import com.langchain4j.agents.WorkFlowAgentSupport;
 import com.langchain4j.service.JavaAiAgent;
 import com.langchain4j.service.OrderSupportAIAgent;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -12,12 +13,14 @@ import org.springframework.web.bind.annotation.RestController;
 public class AiController {
 
     private JavaAiAgent agent;
+    private WorkFlowAgentSupport agentSupport;
 
     private OrderSupportAIAgent orderSupportAIAgent;
 
-    public AiController(JavaAiAgent agent,OrderSupportAIAgent orderSupportAIAgent) {
+    public AiController(JavaAiAgent agent,OrderSupportAIAgent orderSupportAIAgent,WorkFlowAgentSupport agentSupport) {
         this.agent = agent;
         this.orderSupportAIAgent = orderSupportAIAgent;
+        this.agentSupport = agentSupport;
     }
 
     @GetMapping
@@ -30,6 +33,11 @@ public class AiController {
         return orderSupportAIAgent.chat(message);
     }
 
+    @GetMapping("/workflow")
+    public String workflowSupport(
+            @RequestParam String request) {
+        return agentSupport.handle(request);
 
+    }
 
 }
