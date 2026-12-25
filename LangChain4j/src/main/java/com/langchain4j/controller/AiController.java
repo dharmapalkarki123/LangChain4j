@@ -3,6 +3,7 @@ package com.langchain4j.controller;
 import com.langchain4j.agents.WorkFlowAgentSupport;
 import com.langchain4j.service.JavaAiAgent;
 import com.langchain4j.service.OrderSupportAIAgent;
+import dev.langchain4j.agentic.supervisor.SupervisorAgent;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -17,10 +18,13 @@ public class AiController {
 
     private OrderSupportAIAgent orderSupportAIAgent;
 
-    public AiController(JavaAiAgent agent,OrderSupportAIAgent orderSupportAIAgent,WorkFlowAgentSupport agentSupport) {
+    private final SupervisorAgent supervisorAgent;
+
+    public AiController(JavaAiAgent agent,OrderSupportAIAgent orderSupportAIAgent,SupervisorAgent supervisorAgent) {
         this.agent = agent;
         this.orderSupportAIAgent = orderSupportAIAgent;
-        this.agentSupport = agentSupport;
+        this.supervisorAgent = supervisorAgent;
+
     }
 
     @GetMapping
@@ -37,6 +41,13 @@ public class AiController {
     public String workflowSupport(
             @RequestParam String request) {
         return agentSupport.handle(request);
+
+    }
+
+
+@GetMapping("/supervisor")
+    public String superVisorSupport(@RequestParam String request) {
+        return supervisorAgent.invoke(request);
 
     }
 
