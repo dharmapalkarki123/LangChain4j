@@ -33,6 +33,7 @@ public interface RefundAgent {
                     This agent requires orderDetails first.
                     """
     )
-    String checkedRefund(@V("request") String request,@V("orderDetails") String orderDetails);
+    String checkedRefund(@V("request") String request,@V("orderDetails") String orderDetails,
+                         @V("shippingDetails")String shippingDetails);
 
 }
