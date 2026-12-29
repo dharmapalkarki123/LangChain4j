@@ -29,6 +29,7 @@ public interface ShippingAgent {
             outputKey = "shippingDetails")
     String checkShipping(@V("request")String request,
                          @V("orderDetails")String orderDetails
+
                          );
 
 }
