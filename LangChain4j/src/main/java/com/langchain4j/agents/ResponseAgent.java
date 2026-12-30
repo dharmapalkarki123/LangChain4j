@@ -30,11 +30,15 @@ public interface ResponseAgent {
         - Do not mention refund information unless the user asked about refunds.
         """)
     @Agent(
-            outputKey = "finalResponse",
+
+            name = "responseAgent",
             description = """
             Creates the final customer response using available
             order, shipping and refund information.
-            """
+            """,
+            outputKey = "finalResponse",
+            optional = true
+
     )
     String createResponse(@V("request") String request,
                           @V("orderDetails") String orderDetails,

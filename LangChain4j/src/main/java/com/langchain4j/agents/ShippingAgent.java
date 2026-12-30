@@ -26,7 +26,9 @@ public interface ShippingAgent {
                     current location, carrier, delivery date
                     and shipping delay questions.
                     """,
-            outputKey = "shippingDetails")
+            outputKey = "shippingDetails"
+
+    )
     String checkShipping(@V("request")String request,
                          @V("orderDetails")String orderDetails
 

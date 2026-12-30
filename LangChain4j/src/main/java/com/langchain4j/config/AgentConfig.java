@@ -102,7 +102,6 @@ public ResponseAgent responseAgent(ChatModel chatModel)
                 .inputKeys(
                         String.class, "request",
                         String.class, "orderDetails",
-                        String.class,"shippingDetails",
 
                         RefundDecision.class, "refundDecision"
 
@@ -290,10 +289,10 @@ public ResponseAgent responseAgent(ChatModel chatModel)
             ChatModel chatModel,
             OrderAgent orderAgent,
             RefundAgent refundAgent,
-            ResponseAgent responseAgent,
             ShippingAgent shippingAgent,
             HumanInTheLoop refundApproval,
-            AgenticServices.AgenticScopeFunction<String> executeRefund
+            AgenticServices.AgenticScopeFunction<String> executeRefund,
+            ResponseAgent responseAgent
            ) {
 
         return AgenticServices
